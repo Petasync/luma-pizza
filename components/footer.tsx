@@ -54,6 +54,7 @@ export default function Footer() {
               <li><Link href="/#story" className="hover:text-gold-400">Über uns</Link></li>
               <li><Link href="/impressum" className="hover:text-gold-400">Impressum</Link></li>
               <li><Link href="/datenschutz" className="hover:text-gold-400">Datenschutz</Link></li>
+              <li><Link href="/agb" className="hover:text-gold-400">AGB (Entwurf)</Link></li>
             </ul>
           </div>
         </div>
