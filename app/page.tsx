@@ -19,19 +19,19 @@ const REVIEWS = [
   {
     text: 'Super leckeres Essen und preislich top, wir kommen auf jeden Fall wieder.',
     author: 'Christine Winkler',
-    source: 'Google · vor 3 Monaten',
+    source: 'Google',
     rating: 5,
   },
   {
     text: 'Meine Pizza Speziale war spitzenmäßig. War bestimmt nicht meine letzte hier… Perfekt!',
     author: 'Evi Fuchs',
-    source: 'Google · vor 2 Monaten',
+    source: 'Google',
     rating: 5,
   },
   {
     text: 'Super lecker essen — Essen, Service und Ambiente alles 5 von 5. Reservierung empfohlen.',
     author: 'Engin Üstün',
-    source: 'Google · vor 2 Monaten',
+    source: 'Google',
     rating: 5,
   },
 ] as const
@@ -91,10 +91,10 @@ export default function HomePage() {
       {/* INFO STRIP */}
       <section className="bg-charcoal-900 text-cream-100 py-6 border-t border-gold-700/30">
         <div className="container-wide grid grid-cols-2 md:grid-cols-4 gap-6 px-4 sm:px-6 lg:px-12 text-center">
-          <div>
+          <a href="#bewertungen" className="block">
             <p className="font-serif text-2xl text-gold-400">5,0 ★</p>
-            <p className="text-[11px] uppercase tracking-widest mt-1 text-cream-100/70">Google-Bewertungen</p>
-          </div>
+            <p className="text-[11px] uppercase tracking-widest mt-1 text-cream-100/70 underline underline-offset-2">Google-Bewertungen*</p>
+          </a>
           <div>
             <p className="font-serif text-2xl text-gold-400">0 €</p>
             <p className="text-[11px] uppercase tracking-widest mt-1 text-cream-100/70">Liefergebühr</p>
@@ -253,12 +253,12 @@ export default function HomePage() {
       </section>
 
       {/* REVIEWS */}
-      <section className="bg-charcoal-900 text-cream-100 section-padding">
+      <section id="bewertungen" className="scroll-mt-20 bg-charcoal-900 text-cream-100 section-padding">
         <div className="container-wide">
           <div className="text-center mb-16">
-            <p className="eyebrow mb-4">Was Gäste sagen</p>
+            <p className="eyebrow mb-4">Bewertungen bei Google</p>
             <h2 className="heading-serif text-4xl md:text-5xl text-cream-50">
-              Echte Stimmen aus Dietenhofen.
+              Stimmen von Google.
             </h2>
           </div>
 
@@ -280,6 +280,11 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+
+          <p className="text-xs text-cream-100/60 text-center mt-8 max-w-xl mx-auto leading-relaxed">
+            * Auswahl aus unseren Google-Bewertungen. Wir prüfen nicht, ob die Bewertungen von
+            Personen stammen, die tatsächlich bei uns bestellt oder gegessen haben.
+          </p>
         </div>
       </section>
 
