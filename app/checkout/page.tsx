@@ -308,7 +308,7 @@ export default function CheckoutPage() {
                           disabled={isSubmitting}
                           className="btn-primary w-full disabled:opacity-50"
                         >
-                          {isSubmitting ? 'Wird übermittelt …' : 'Bestellung aufgeben (Bar bezahlen)'}
+                          {isSubmitting ? 'Wird übermittelt …' : 'Zahlungspflichtig bestellen (bar bezahlen)'}
                         </button>
                       )}
                     </>

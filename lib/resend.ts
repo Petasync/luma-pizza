@@ -1,6 +1,13 @@
 import { Resend } from 'resend'
 import { Order, CartItem, PaymentMethod } from './types'
 import { formatEuro } from './business'
+import { getAreaName } from './postal-codes'
+
+/** PLZ mit dem Ort aus dem Liefergebiet; unbekannte PLZ ohne erfundenen Ort. */
+export function plzOrt(plz: string | null | undefined): string {
+  const code = (plz ?? '').trim()
+  return [code, getAreaName(code)].filter(Boolean).join(' ')
+}
 
 const resend = new Resend(process.env.RESEND_API_KEY || 're_placeholder')
 
@@ -111,7 +118,7 @@ export async function sendOrderConfirmationToCustomer(order: Order) {
           <p style="margin:0 0 4px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${BRAND.gold};">${isDelivery ? 'Lieferung an' : 'Abholung'}</p>
           <p style="margin:0;font-size:14px;line-height:1.5;color:${BRAND.text};">
             ${isDelivery
-              ? `${escapeHtml(order.delivery_address ?? '')}<br>${escapeHtml(order.postal_code ?? '')} Dietenhofen`
+              ? `${escapeHtml(order.delivery_address ?? '')}<br>${escapeHtml(plzOrt(order.postal_code))}`
               : 'Warzfeldener Straße 1-3 · 90599 Dietenhofen'}
           </p>
         </td></tr>
@@ -152,7 +159,7 @@ ${formatItemsText(order.items)}
 
 Gesamt: ${total}
 Zahlungsart: ${paymentLabel(order.payment_method)}
-${isDelivery ? `Lieferadresse: ${order.delivery_address}, ${order.postal_code} Dietenhofen` : 'Abholung: Warzfeldener Straße 1-3, 90599 Dietenhofen'}
+${isDelivery ? `Lieferadresse: ${order.delivery_address}, ${plzOrt(order.postal_code)}` : 'Abholung: Warzfeldener Straße 1-3, 90599 Dietenhofen'}
 
 Bei Fragen: info@luma-pizza.de
 
@@ -218,7 +225,7 @@ export async function sendNewOrderToRestaurant(order: Order) {
           <p style="margin:0 0 4px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${BRAND.gold};">${order.type === 'delivery' ? 'Lieferadresse' : 'Abholung'}</p>
           <p style="margin:0;font-size:15px;color:${BRAND.text};">
             ${order.type === 'delivery'
-              ? `${escapeHtml(order.delivery_address ?? '')}<br>${escapeHtml(order.postal_code ?? '')} Dietenhofen`
+              ? `${escapeHtml(order.delivery_address ?? '')}<br>${escapeHtml(plzOrt(order.postal_code))}`
               : 'Kunde holt selbst ab.'}
           </p>
         </td></tr>
@@ -268,7 +275,7 @@ Telefon: ${order.customer_phone}
 E-Mail: ${order.customer_email}
 
 ${order.type === 'delivery'
-  ? `Lieferadresse:\n  ${order.delivery_address}\n  ${order.postal_code} Dietenhofen`
+  ? `Lieferadresse:\n  ${order.delivery_address}\n  ${plzOrt(order.postal_code)}`
   : 'Abholung: Kunde kommt selbst.'}
 ${order.notes ? `\n⚠ Anmerkung: ${order.notes}` : ''}
 

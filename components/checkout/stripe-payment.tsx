@@ -65,7 +65,7 @@ function PaymentForm({ onBeforeConfirm, onSuccess, onError }: FormProps) {
         disabled={!stripe || isSubmitting}
         className="btn-primary w-full disabled:opacity-50"
       >
-        {isSubmitting ? 'Wird verarbeitet …' : 'Jetzt bezahlen'}
+        {isSubmitting ? 'Wird verarbeitet …' : 'Zahlungspflichtig bestellen'}
       </button>
     </form>
   )
