@@ -21,7 +21,11 @@ export default function Karte() {
 
   return (
     <>
-      <div className="aspect-[16/7] w-full border border-charcoal-900/10 bg-cream-50 overflow-hidden">
+      {/* Festes Seitenverhältnis nur dort, wo der Inhalt sicher hineinpasst: am
+          Handy wäre 16:7 niedriger als Adresse, Knopf und Hinweis zusammen. */}
+      <div
+        className={`${geladen ? 'aspect-[4/3] md:aspect-[16/7]' : 'md:aspect-[16/7]'} w-full border border-charcoal-900/10 bg-cream-50 overflow-hidden`}
+      >
         {geladen ? (
           <iframe
             title="Luma Pizza, Warzfeldener Straße 1-3, Dietenhofen"
